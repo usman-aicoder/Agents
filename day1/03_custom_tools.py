@@ -8,15 +8,11 @@ The LLM reads the description to decide WHEN to use each tool.
 """
 
 import os
-import json
 from datetime import datetime
-from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 from langchain_core.tools import tool
 from langchain_core.messages import HumanMessage
 from langgraph.prebuilt import create_react_agent
-
-load_dotenv()
 
 # --- Step 1: Create custom tools using @tool decorator ---
 
@@ -77,7 +73,7 @@ def save_note(filename: str, content: str) -> str:
 # --- Step 2: Register tools with the agent ---
 tools = [get_current_time, calculate, read_file, save_note]
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOllama(model="mistral:7b", temperature=0)
 agent = create_react_agent(llm, tools)
 
 # --- Step 3: Test the agent with different queries ---
